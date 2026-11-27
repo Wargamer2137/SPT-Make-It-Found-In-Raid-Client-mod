@@ -1,0 +1,1 @@
+Run Build-Forge.bat, enter your SPT root, confirm YES. Upload the generated MakeItFoundInRaid-4.1.6-FORGE.zip (not this source package). Forge GUID: com.dezek.makeitfoundinraid.client. Published mod version: 4.1.6. SPT compatibility: 4.1.6. This script does not install or modify your game. Uses v0.1.2 functionality; runtime behavior has not been verified.

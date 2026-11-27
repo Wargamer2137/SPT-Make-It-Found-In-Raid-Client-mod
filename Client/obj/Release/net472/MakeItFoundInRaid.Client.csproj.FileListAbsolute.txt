@@ -1,0 +1,7 @@
+C:\Users\oskar\Desktop\New folder (26)\New folder\build\client\MakeItFoundInRaid.Client.dll
+C:\Users\oskar\Desktop\New folder (26)\New folder\Client\obj\Release\net472\MakeItFoundInRaid.Client.csproj.AssemblyReference.cache
+C:\Users\oskar\Desktop\New folder (26)\New folder\Client\obj\Release\net472\MakeItFoundInRaid.Client.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\oskar\Desktop\New folder (26)\New folder\Client\obj\Release\net472\MakeItFoundInRaid.Client.AssemblyInfoInputs.cache
+C:\Users\oskar\Desktop\New folder (26)\New folder\Client\obj\Release\net472\MakeItFoundInRaid.Client.AssemblyInfo.cs
+C:\Users\oskar\Desktop\New folder (26)\New folder\Client\obj\Release\net472\MakeItFoundInRaid.Client.csproj.CoreCompileInputs.cache
+C:\Users\oskar\Desktop\New folder (26)\New folder\Client\obj\Release\net472\MakeItFoundInRaid.Client.dll

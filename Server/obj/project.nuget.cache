@@ -1,0 +1,22 @@
+{
+  "version": 2,
+  "dgSpecHash": "S0WEcG+HJKQ=",
+  "success": true,
+  "projectFilePath": "C:\\Users\\oskar\\Desktop\\New folder (26)\\New folder\\Server\\MakeItFoundInRaid.Server.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\oskar\\.nuget\\packages\\fastcloner\\3.5.5\\fastcloner.3.5.5.nupkg.sha512",
+    "C:\\Users\\oskar\\.nuget\\packages\\jetbrains.annotations\\2026.2.0\\jetbrains.annotations.2026.2.0.nupkg.sha512",
+    "C:\\Users\\oskar\\.nuget\\packages\\semanticversioning\\3.0.0\\semanticversioning.3.0.0.nupkg.sha512",
+    "C:\\Users\\oskar\\.nuget\\packages\\spectre.console\\0.57.2\\spectre.console.0.57.2.nupkg.sha512",
+    "C:\\Users\\oskar\\.nuget\\packages\\spectre.console.ansi\\0.57.2\\spectre.console.ansi.0.57.2.nupkg.sha512",
+    "C:\\Users\\oskar\\.nuget\\packages\\spectre.console.cli\\0.55.0\\spectre.console.cli.0.55.0.nupkg.sha512",
+    "C:\\Users\\oskar\\.nuget\\packages\\sptushonka.common\\4.1.6\\sptushonka.common.4.1.6.nupkg.sha512",
+    "C:\\Users\\oskar\\.nuget\\packages\\sptushonka.di\\4.1.6\\sptushonka.di.4.1.6.nupkg.sha512",
+    "C:\\Users\\oskar\\.nuget\\packages\\sptushonka.server.core\\4.1.6\\sptushonka.server.core.4.1.6.nupkg.sha512",
+    "C:\\Users\\oskar\\.nuget\\packages\\system.io.hashing\\10.0.9\\system.io.hashing.10.0.9.nupkg.sha512",
+    "C:\\Users\\oskar\\.nuget\\packages\\utf8stringinterpolation\\1.3.1\\utf8stringinterpolation.1.3.1.nupkg.sha512",
+    "C:\\Users\\oskar\\.nuget\\packages\\zlinq\\1.5.6\\zlinq.1.5.6.nupkg.sha512",
+    "C:\\Users\\oskar\\.nuget\\packages\\zlogger\\2.5.10\\zlogger.2.5.10.nupkg.sha512"
+  ],
+  "logs": []
+}

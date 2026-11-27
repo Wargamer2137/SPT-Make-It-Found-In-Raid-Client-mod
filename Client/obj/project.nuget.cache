@@ -1,0 +1,11 @@
+{
+  "version": 2,
+  "dgSpecHash": "kv6kW/YRJrQ=",
+  "success": true,
+  "projectFilePath": "C:\\Users\\oskar\\Desktop\\New folder (26)\\New folder\\Client\\MakeItFoundInRaid.Client.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\oskar\\.nuget\\packages\\microsoft.netframework.referenceassemblies\\1.0.3\\microsoft.netframework.referenceassemblies.1.0.3.nupkg.sha512",
+    "C:\\Users\\oskar\\.nuget\\packages\\microsoft.netframework.referenceassemblies.net472\\1.0.3\\microsoft.netframework.referenceassemblies.net472.1.0.3.nupkg.sha512"
+  ],
+  "logs": []
+}
