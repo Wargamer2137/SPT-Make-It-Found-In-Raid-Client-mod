@@ -28,6 +28,8 @@ public sealed class Plugin : BaseUnityPlugin
     private static int menuDepth;
     private static readonly HashSet<string> Busy = new HashSet<string>();
     private static readonly BindingFlags Flags = BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance;
+    private static readonly Dictionary<string, Type> Types = new Dictionary<string, Type>();
+    private static readonly Dictionary<(Type, string), (PropertyInfo Property, FieldInfo Field)> Members = new Dictionary<(Type, string), (PropertyInfo, FieldInfo)>();
 
     private void Awake()
     {
@@ -40,6 +42,8 @@ public sealed class Plugin : BaseUnityPlugin
             worldType = AccessTools.TypeByName("EFT.GameWorld");
             if (context == null || itemType == null || containerType == null || worldType == null)
                 throw new MissingMemberException("Required Tarkov UI types were not found.");
+            // Look this up at startup so the first context menu doesn't stall.
+            FindType("SuccessfulResult");
             harmony = new Harmony(Guid);
             var show = context.GetMethods(Flags).Where(m => m.Name == "ShowContextMenu").ToArray();
             var get = context.GetMethods(Flags).Where(m => m.Name == "GetItemContextInteractions").ToArray();
@@ -150,7 +154,7 @@ public sealed class Plugin : BaseUnityPlugin
             var set = button.GetType().GetMethods(Flags).FirstOrDefault(m => m.Name == "SetButtonInteraction" && m.GetParameters().Length == 1);
             if (set != null)
             {
-                var successType = AccessTools.TypeByName("SuccessfulResult");
+                var successType = FindType("SuccessfulResult");
                 var success = successType == null ? null : ReadStatic(successType, "New");
                 if (success != null && set.GetParameters()[0].ParameterType.IsInstanceOfType(success)) set.Invoke(button, new[] { success });
             }
@@ -188,7 +192,7 @@ public sealed class Plugin : BaseUnityPlugin
         try
         {
             if (InRaid()) { Log.LogWarning("[FIR] Ignored: game world active."); return; }
-            var request = AccessTools.TypeByName("SPT.Common.Http.RequestHandler");
+            var request = FindType("SPT.Common.Http.RequestHandler");
             if (request == null) throw new MissingMemberException("SPT RequestHandler");
             var hostLocal = ReadStatic(request, "IsLocal");
             if (!(hostLocal is bool local) || !local) throw new InvalidOperationException("Only a local SPT server is supported.");
@@ -282,15 +286,42 @@ public sealed class Plugin : BaseUnityPlugin
         Log.LogInfo("[FIR] No known item refresh method; reopen inventory or restart game if icon is stale.");
     }
 
+    // AccessTools.TypeByName searches every type in every loaded assembly, twice for a short
+    // name like "SuccessfulResult", which can take half a second on a large mod list. Keep
+    // what it finds.
+    private static Type FindType(string name)
+    {
+        if (!Types.TryGetValue(name, out var type))
+        {
+            type = AccessTools.TypeByName(name);
+            if (type != null) Types[name] = type;
+        }
+        return type;
+    }
+
+    // Same search as AccessTools.Property/Field, but cached, and a miss doesn't log a
+    // HarmonyX warning.
+    private static (PropertyInfo Property, FieldInfo Field) FindMember(Type t, string name)
+    {
+        if (!Members.TryGetValue((t, name), out var member))
+        {
+            member = (AccessTools.FindIncludingBaseTypes(t, x => x.GetProperty(name, AccessTools.all)),
+                AccessTools.FindIncludingBaseTypes(t, x => x.GetField(name, AccessTools.all)));
+            Members[(t, name)] = member;
+        }
+        return member;
+    }
+
     private static object Read(object instance, string name)
     {
         if (instance == null) return null;
-        var t = instance.GetType();
-        return AccessTools.Property(t, name)?.GetValue(instance) ?? AccessTools.Field(t, name)?.GetValue(instance);
+        var member = FindMember(instance.GetType(), name);
+        return member.Property?.GetValue(instance) ?? member.Field?.GetValue(instance);
     }
     private static object ReadStatic(Type t, string name)
     {
-        return AccessTools.Property(t, name)?.GetValue(null) ?? AccessTools.Field(t, name)?.GetValue(null);
+        var member = FindMember(t, name);
+        return member.Property?.GetValue(null) ?? member.Field?.GetValue(null);
     }
 }
 
